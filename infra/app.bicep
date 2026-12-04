@@ -82,6 +82,19 @@ param concurrentRequests int
 @maxValue(600)
 param terminationGracePeriodSeconds int
 
+@description('Repository inside the foundation ACR for the scheduled refresh job image (Dockerfile.job), without a registry hostname or tag.')
+@minLength(1)
+param jobImageRepository string
+
+@description('Immutable registry digest sha256:<64 lowercase hexadecimal characters> of the refresh job image.')
+@minLength(71)
+@maxLength(71)
+param jobImageDigest string
+
+@description('Five-field cron expression for the scheduled refresh, evaluated in UTC (no daylight-saving adjustment), for example "0 3 * * *". Change it here and redeploy, or with az containerapp job update (then update this value too).')
+@minLength(1)
+param refreshCronExpression string
+
 var stem = '${prefix}-${environmentName}'
 var globalStem = '${prefix}${environmentName}${uniqueString(resourceGroup().id, prefix, environmentName)}'
 var hostName = '${stem}-app.${managedEnvironment.properties.defaultDomain}'
@@ -93,6 +106,10 @@ resource managedEnvironment 'Microsoft.App/managedEnvironments@2026-01-01' exist
 
 resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2024-11-30' existing = {
   name: '${stem}-id'
+}
+
+resource jobIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2024-11-30' existing = {
+  name: '${stem}-job-id'
 }
 
 resource registry 'Microsoft.ContainerRegistry/registries@2025-04-01' existing = {
@@ -221,6 +238,57 @@ module application 'br/public:avm/res/app/container-app:0.23.0' = {
         workspaceResourceId: logs.id
       }
     ]
+  }
+}
+
+// Scheduled refresh: runs the console in Dockerfile.job, which POSTs to the app's /Home/Update with a managed-identity
+// token. The full FQDN is required because AllowedHosts is set to it.
+resource refreshJob 'Microsoft.App/jobs@2025-01-01' = {
+  name: '${stem}-refresh'
+  location: location
+  tags: tags
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${jobIdentity.id}': {}
+    }
+  }
+  properties: {
+    environmentId: managedEnvironment.id
+    workloadProfileName: 'Consumption'
+    configuration: {
+      triggerType: 'Schedule'
+      scheduleTriggerConfig: {
+        cronExpression: refreshCronExpression
+        parallelism: 1
+        replicaCompletionCount: 1
+      }
+      replicaTimeout: 600
+      replicaRetryLimit: 0
+      registries: [
+        {
+          server: registry.properties.loginServer
+          identity: jobIdentity.id
+        }
+      ]
+    }
+    template: {
+      containers: [
+        {
+          name: 'refresh'
+          image: '${registry.properties.loginServer}/${jobImageRepository}@${jobImageDigest}'
+          resources: {
+            cpu: json('0.25')
+            memory: '0.5Gi'
+          }
+          env: [
+            { name: 'BANKHOLIDAYS_UPDATE_URL', value: 'https://${application.outputs.fqdn}/Home/Update' }
+            { name: 'BANKHOLIDAYS_TOKEN_SCOPE', value: 'api://${entraClientId}/.default' }
+            { name: 'AZURE_CLIENT_ID', value: jobIdentity.properties.clientId }
+          ]
+        }
+      ]
+    }
   }
 }
 

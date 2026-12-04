@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DEFRA.BankHolidays", "DEFRA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DEFRA.BankHolidays.Tests", "DEFRA.BankHolidays.Tests\DEFRA.BankHolidays.Tests.csproj", "{23CADB8E-57D6-419C-A5AF-C70C15E69195}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankHolidaysUpdateConsoleApp", "BankHolidaysUpdateConsoleApp\BankHolidaysUpdateConsoleApp.csproj", "{B3389146-7B52-49B0-938D-2F3EA3A03DB6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,6 +38,16 @@ Global
 		{23CADB8E-57D6-419C-A5AF-C70C15E69195}.SIT|Any CPU.Build.0 = SIT|Any CPU
 		{23CADB8E-57D6-419C-A5AF-C70C15E69195}.UAT|Any CPU.ActiveCfg = UAT|Any CPU
 		{23CADB8E-57D6-419C-A5AF-C70C15E69195}.UAT|Any CPU.Build.0 = UAT|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.Production|Any CPU.ActiveCfg = Release|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.Production|Any CPU.Build.0 = Release|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.SIT|Any CPU.ActiveCfg = Release|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.SIT|Any CPU.Build.0 = Release|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.UAT|Any CPU.ActiveCfg = Release|Any CPU
+		{B3389146-7B52-49B0-938D-2F3EA3A03DB6}.UAT|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

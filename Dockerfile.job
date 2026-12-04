@@ -1,0 +1,23 @@
+# syntax=docker/dockerfile:1
+# Scheduled refresh job (Azure Container Apps job). Build with: docker build -f Dockerfile.job -t <acr>/<repo> .
+ARG PARENT_VERSION=2.1.9-dotnet10.0
+
+FROM defradigital/dotnetcore-development:$PARENT_VERSION AS build
+RUN mkdir -p ./BankHolidaysUpdateConsoleApp/
+COPY --chown=dotnet:dotnet DEFRA.BankHolidays/BankHolidaysUpdateConsoleApp/*.csproj ./BankHolidaysUpdateConsoleApp/
+RUN dotnet restore ./BankHolidaysUpdateConsoleApp/
+COPY --chown=dotnet:dotnet DEFRA.BankHolidays/BankHolidaysUpdateConsoleApp/ ./BankHolidaysUpdateConsoleApp/
+RUN dotnet publish ./BankHolidaysUpdateConsoleApp/ -c Release -o /home/dotnet/out
+
+FROM defradigital/dotnetcore:$PARENT_VERSION AS production
+ARG PARENT_VERSION
+LABEL uk.gov.defra.parent-image=defradigital/dotnetcore:${PARENT_VERSION} \
+      org.opencontainers.image.title="DEFRA.BankHolidays refresh job" \
+      org.opencontainers.image.vendor="DEFRA"
+
+USER root
+COPY --from=build --chown=root:root /home/dotnet/out/ ./
+RUN chmod -R a-w /home/dotnet
+USER dotnet
+
+CMD ["dotnet", "BankHolidaysUpdateConsoleApp.dll"]

@@ -32,6 +32,14 @@ Protection key ring is created (see "Known limits").
 - [app.bicep](./app.bicep): application activation (same names/identity as the foundation).
 - [Grant-DatabaseAccess.sql](./Grant-DatabaseAccess.sql): DBA script giving the runtime identity `db_datareader` +
   `db_datawriter` only.
+- Scheduled refresh job (`<stem>-refresh` in [app.bicep](./app.bicep)): an Azure Container Apps job built from
+  [Dockerfile.job](../Dockerfile.job) (`DEFRA.BankHolidays/BankHolidaysUpdateConsoleApp`). It POSTs to the app's
+  `/Home/Update` with a token from its own identity (`<stem>-job-id`, created in `main.bicep` with `AcrPull` only; no SQL,
+  Key Vault or telemetry access). The schedule is the required `refreshCronExpression` parameter, a five-field cron
+  expression evaluated in **UTC** (no daylight-saving adjustment). Operations change it in their parameter file and
+  redeploy `app.bicep`; `az containerapp job update --cron-expression` also works but the next deployment reverts it
+  unless the parameter file is updated too. A scheduled job has no pause flag. Starting a one-off run needs
+  *Container Apps Jobs Operator*; anyone who can start the job can act as its identity, so keep that role limited.
 - [entra/New-BankHolidaysEntraRegistration.ps1](./entra/New-BankHolidaysEntraRegistration.ps1) and
   [entra/Grant-BankHolidaysRole.ps1](./entra/Grant-BankHolidaysRole.ps1): app registration with the
   `BankHolidays.Refresh` role and assignment of the scheduled job's identity (plan-only unless `-Apply`).
@@ -59,7 +67,8 @@ Protection key ring is created (see "Known limits").
 `location`/`prefix`/`environmentName`/`tags` must match the foundation. Others: `imageRepository` + `imageDigest`
 (immutable `sha256:` digest), `entraTenantId`/`entraClientId` (this API's registration), `databaseName` (same as
 foundation), `holidaySourceUrl` (https) / `holidaySourceTimeoutSeconds`, `containerSize`, replica bounds,
-`concurrentRequests`, `terminationGracePeriodSeconds`.
+`concurrentRequests`, `terminationGracePeriodSeconds`, and for the refresh job `jobImageRepository` + `jobImageDigest`
+(digest of the `Dockerfile.job` image) and `refreshCronExpression` (UTC).
 
 The app receives: a passwordless SQL connection string (`ConnectionStrings__HolidayContext`, managed identity),
 `KeyVault__Uri`, `AZURE_CLIENT_ID` (so `DefaultAzureCredential` selects the user-assigned identity), the
@@ -71,8 +80,10 @@ Application Insights connection string, `OTEL_SERVICE_NAME=bank-holidays`, `Azur
 1. Foundation: `az deployment group what-if` then `create` with `main.bicep`; capture outputs.
 2. Owner bootstrap from an approved private-network path:
    1. Build and push the image to ACR (use the [Dockerfile](../Dockerfile) in the repository root with `--target production`; it listens on 8080).
+      Also build and push the refresh job image: `docker build -f Dockerfile.job -t <acr>/<repo> .` from the repository root.
    2. Run `entra/New-BankHolidaysEntraRegistration.ps1 -Apply`; use its tenant/client IDs as `entraTenantId`/`entraClientId`.
-      Grant the scheduled job's identity with `entra/Grant-BankHolidaysRole.ps1`; assign operators in the portal.
+      Grant the refresh job's identity with `entra/Grant-BankHolidaysRole.ps1` using the foundation output
+      `jobIdentityPrincipalId` (do this before step 3, or the first scheduled run returns 403); assign operators in the portal.
    3. As the SQL Entra administrator, run `Grant-DatabaseAccess.sql` (identity name = output `managedIdentityName`).
    4. Create the schema with an administrative identity: `DEFRA.BankHolidays.dll --migrate`, or `--script <file>` and
       apply it. The runtime identity has no DDL rights by design.

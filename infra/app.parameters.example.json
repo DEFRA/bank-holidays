@@ -17,6 +17,9 @@
     "minReplicas": { "value": null },
     "maxReplicas": { "value": 1 },
     "concurrentRequests": { "value": null },
-    "terminationGracePeriodSeconds": { "value": null }
+    "terminationGracePeriodSeconds": { "value": null },
+    "jobImageRepository": { "value": null },
+    "jobImageDigest": { "value": null },
+    "refreshCronExpression": { "value": null }
   }
 }

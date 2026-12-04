@@ -198,6 +198,18 @@ module identity 'br/public:avm/res/managed-identity/user-assigned-identity:0.6.0
   }
 }
 
+// Identity of the scheduled refresh job: pulls its image and calls the API with the BankHolidays.Refresh role
+// (assigned with entra/Grant-BankHolidaysRole.ps1). It has no SQL, Key Vault or telemetry access.
+module jobIdentity 'br/public:avm/res/managed-identity/user-assigned-identity:0.6.0' = {
+  name: '${stem}-job-identity'
+  params: {
+    name: '${stem}-job-id'
+    location: location
+    tags: tags
+    enableTelemetry: false
+  }
+}
+
 resource acaNsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
   name: '${stem}-aca-nsg'
   location: location
@@ -333,6 +345,11 @@ module registry 'br/public:avm/res/container-registry/registry:0.13.1' = {
     roleAssignments: [
       {
         principalId: identity.outputs.principalId
+        principalType: 'ServicePrincipal'
+        roleDefinitionIdOrName: 'AcrPull'
+      }
+      {
+        principalId: jobIdentity.outputs.principalId
         principalType: 'ServicePrincipal'
         roleDefinitionIdOrName: 'AcrPull'
       }
@@ -579,6 +596,8 @@ output sqlServerName string = sql.outputs.name
 output sqlServerHost string = sql.outputs.fullyQualifiedDomainName
 output sqlDatabaseName string = databaseName
 output managedIdentityName string = identity.outputs.name
+output jobIdentityPrincipalId string = jobIdentity.outputs.principalId
+output jobIdentityClientId string = jobIdentity.outputs.clientId
 output applicationInsightsResourceId string = insights.outputs.resourceId
 output logAnalyticsResourceId string = logs.outputs.resourceId
 output acaSubnetCidr string = acaSubnetCidr
