@@ -1,0 +1,1901 @@
+{
+  "tool": {
+    "name": "scan-wcag",
+    "version": 1,
+    "axe": "4.14.1",
+    "browser": "msedge 158.0.4370.61",
+    "started": "2026-12-10T23:21:01.450Z",
+    "finished": "2026-12-10T23:21:33.595Z",
+    "checks": {
+      "keyboard": {
+        "1.4.11": "focus-indicator contrast",
+        "2.1.1": "Tab reachability",
+        "2.1.2": "keyboard trap",
+        "2.4.3": "Tab order",
+        "2.4.7": "visible focus",
+        "2.4.11": "focus hidden by other content",
+        "3.2.1": "change on focus"
+      },
+      "reflow": {
+        "1.4.4": "text at 200% zoom",
+        "1.4.10": "reflow at 320px"
+      },
+      "text-spacing": {
+        "1.4.12": "WCAG text spacing"
+      },
+      "page-checks": {
+        "1.2.1": "audio and video",
+        "1.2.2": "audio and video",
+        "1.2.3": "audio and video",
+        "1.2.4": "audio and video",
+        "1.2.5": "audio and video",
+        "1.4.2": "audio and video",
+        "1.3.1": "label and ARIA references",
+        "4.1.2": "label and ARIA references",
+        "1.3.5": "personal-data fields",
+        "1.4.11": "form-control boundary contrast",
+        "1.4.13": "tooltips and popovers",
+        "2.2.2": "moving content",
+        "2.4.3": "positive tabindex",
+        "2.4.4": "generic link text",
+        "2.5.2": "pointer-down actions",
+        "2.5.7": "draggable elements"
+      },
+      "contrast-measurement": {
+        "1.4.3": "measured text contrast"
+      },
+      "cross-page": {
+        "2.4.2": "page titles",
+        "3.2.3": "navigation order",
+        "3.2.4": "names of repeated links",
+        "3.2.6": "help links"
+      }
+    }
+  },
+  "config": {
+    "product": "DEFRA Bank Holiday Service",
+    "baseUrl": "http://127.0.0.1:5190",
+    "target": "AA",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "checks": {
+      "keyboard": true,
+      "reflow": true,
+      "textSpacing": true,
+      "nonTextContrast": true,
+      "maxTabStops": 300,
+      "tabDelayMs": 30
+    },
+    "configFile": "tests/Accessibility/wcag-scan.config.json"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home: Bank Holiday Service",
+      "area": "web",
+      "path": "/",
+      "steps": 0,
+      "status": "ok",
+      "notes": [],
+      "findings": [
+        {
+          "check": "generic-link-text",
+          "sc": [
+            "2.4.4"
+          ],
+          "severity": "review",
+          "message": "1 link(s) with generic text; check the purpose is clear from the link and its context",
+          "count": 1,
+          "examples": [
+            {
+              "target": "div.container.body-content:nth-of-type(2) > div.row:nth-of-type(2) > div.col-md-4:nth-of-type(2) > p:nth-of-type(2) > a.btn.btn-primary",
+              "text": "DETAILS"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "contrastMeasurement": {
+          "measured": 0,
+          "resolvedPass": 0,
+          "below": 0,
+          "unresolved": 0
+        },
+        "textSpacing": {
+          "clippedBefore": 0,
+          "newlyClipped": 0
+        },
+        "reflow320": {
+          "overflow": 0,
+          "offenders": 0
+        },
+        "zoom200": {
+          "newlyClipped": 0
+        }
+      },
+      "checksRun": [
+        "page-checks",
+        "keyboard",
+        "text-spacing",
+        "reflow"
+      ],
+      "httpStatus": 200,
+      "url": "http://127.0.0.1:5190/",
+      "title": "Bank Holiday Service",
+      "info": {
+        "title": "Bank Holiday Service",
+        "lang": "",
+        "h1": [
+          "Bank Holiday Service"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Bank Holiday Service"
+          },
+          {
+            "level": 2,
+            "text": "Holiday Data"
+          },
+          {
+            "level": 2,
+            "text": "API"
+          }
+        ],
+        "landmarks": {
+          "main": 0,
+          "navigation": 0,
+          "banner": 0,
+          "contentinfo": 1,
+          "search": 0
+        },
+        "navigation": [],
+        "navLinks": [],
+        "liveRegions": [
+          {
+            "role": "status",
+            "live": "polite",
+            "visible": true,
+            "text": "",
+            "target": "#refresh-status"
+          }
+        ],
+        "errors": {
+          "invalidFields": 0,
+          "messages": []
+        },
+        "forms": 1,
+        "images": 0,
+        "accesskeys": 0,
+        "metaRefresh": false,
+        "tables": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": [
+          {
+            "rule": "html-has-lang",
+            "impact": "serious",
+            "help": "<html> element must have a lang attribute",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "sc": [
+              "3.1.1"
+            ],
+            "bestPractice": false,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html class=\" js flexbox flexboxl...\" style=\"\">",
+                "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+              }
+            ]
+          },
+          {
+            "rule": "landmark-one-main",
+            "impact": "moderate",
+            "help": "Document should have one main landmark",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html class=\" js flexbox flexboxl...\" style=\"\">",
+                "summary": "Fix all of the following:\n  Document does not have a main landmark"
+              }
+            ]
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 6,
+            "nodes": [
+              {
+                "target": ".navbar-brand",
+                "html": "<a class=\"navbar-brand\" href=\"/Home/Index\">Bank Holiday Service</a>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".navbar-collapse",
+                "html": "<div class=\"navbar-collapse collapse\">\n                <ul class=\"nav navbar-nav\">\n                    <li><a href=\"/swagger\">API</a></li>\n                </ul>\n            </div>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".jumbotron",
+                "html": "<div class=\"jumbotron\">\n    <h1>Bank Holiday Service</h1>\n</div>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(1) > h2",
+                "html": "<h2>Holiday Data</h2>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(1) > p:nth-child(2)",
+                "html": "<p>\n            Refresh bank holiday data from Gov.Uk using the button below. Refresh replaces all existing\n            holiday data in the repository. No sign-in is required. Data is available as a w",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(2)",
+                "html": "<div class=\"col-md-4\">",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": [
+          {
+            "rule": "aria-allowed-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-allowed-role",
+            "sc": []
+          },
+          {
+            "rule": "aria-conditional-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-deprecated-role",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-hidden-body",
+            "sc": [
+              "1.3.1",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-prohibited-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-required-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-roles",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr-value",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "avoid-inline-spacing",
+            "sc": [
+              "1.4.12"
+            ]
+          },
+          {
+            "rule": "button-name",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "bypass",
+            "sc": [
+              "2.4.1"
+            ]
+          },
+          {
+            "rule": "color-contrast",
+            "sc": [
+              "1.4.3"
+            ]
+          },
+          {
+            "rule": "document-title",
+            "sc": [
+              "2.4.2"
+            ]
+          },
+          {
+            "rule": "empty-heading",
+            "sc": []
+          },
+          {
+            "rule": "heading-order",
+            "sc": []
+          },
+          {
+            "rule": "landmark-contentinfo-is-top-level",
+            "sc": []
+          },
+          {
+            "rule": "landmark-no-duplicate-contentinfo",
+            "sc": []
+          },
+          {
+            "rule": "landmark-unique",
+            "sc": []
+          },
+          {
+            "rule": "link-name",
+            "sc": [
+              "2.4.4",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "list",
+            "sc": [
+              "1.3.1"
+            ]
+          },
+          {
+            "rule": "listitem",
+            "sc": [
+              "1.3.1"
+            ]
+          },
+          {
+            "rule": "meta-viewport-large",
+            "sc": []
+          },
+          {
+            "rule": "meta-viewport",
+            "sc": [
+              "1.4.4"
+            ]
+          },
+          {
+            "rule": "nested-interactive",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "page-has-heading-one",
+            "sc": []
+          },
+          {
+            "rule": "region",
+            "sc": []
+          },
+          {
+            "rule": "target-size",
+            "sc": [
+              "2.5.8"
+            ]
+          },
+          {
+            "rule": "css-orientation-lock",
+            "sc": [
+              "1.3.4"
+            ]
+          }
+        ],
+        "inapplicable": 60
+      },
+      "keyboard": {
+        "stops": 4,
+        "endedBy": "wrapped",
+        "complete": true,
+        "firstStop": {
+          "text": "Bank Holiday Service",
+          "tag": "a",
+          "skipLink": false
+        },
+        "indicators": {
+          "stops": 4,
+          "styled": 4,
+          "pixelOnly": 0,
+          "minRatio": 3.06
+        },
+        "obscured": 0,
+        "sequence": [
+          "Bank Holiday Service",
+          "API",
+          "REFRESH",
+          "DETAILS"
+        ]
+      },
+      "durationMs": 9844
+    },
+    {
+      "id": "home-alias",
+      "name": "Home via /Home/Index alias",
+      "area": "web",
+      "path": "/Home/Index",
+      "steps": 0,
+      "status": "ok",
+      "notes": [],
+      "findings": [
+        {
+          "check": "generic-link-text",
+          "sc": [
+            "2.4.4"
+          ],
+          "severity": "review",
+          "message": "1 link(s) with generic text; check the purpose is clear from the link and its context",
+          "count": 1,
+          "examples": [
+            {
+              "target": "div.container.body-content:nth-of-type(2) > div.row:nth-of-type(2) > div.col-md-4:nth-of-type(2) > p:nth-of-type(2) > a.btn.btn-primary",
+              "text": "DETAILS"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "contrastMeasurement": {
+          "measured": 0,
+          "resolvedPass": 0,
+          "below": 0,
+          "unresolved": 0
+        },
+        "textSpacing": {
+          "clippedBefore": 0,
+          "newlyClipped": 0
+        },
+        "reflow320": {
+          "overflow": 0,
+          "offenders": 0
+        },
+        "zoom200": {
+          "newlyClipped": 0
+        }
+      },
+      "checksRun": [
+        "page-checks",
+        "keyboard",
+        "text-spacing",
+        "reflow"
+      ],
+      "httpStatus": 200,
+      "url": "http://127.0.0.1:5190/Home/Index",
+      "title": "Bank Holiday Service",
+      "info": {
+        "title": "Bank Holiday Service",
+        "lang": "",
+        "h1": [
+          "Bank Holiday Service"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Bank Holiday Service"
+          },
+          {
+            "level": 2,
+            "text": "Holiday Data"
+          },
+          {
+            "level": 2,
+            "text": "API"
+          }
+        ],
+        "landmarks": {
+          "main": 0,
+          "navigation": 0,
+          "banner": 0,
+          "contentinfo": 1,
+          "search": 0
+        },
+        "navigation": [],
+        "navLinks": [],
+        "liveRegions": [
+          {
+            "role": "status",
+            "live": "polite",
+            "visible": true,
+            "text": "",
+            "target": "#refresh-status"
+          }
+        ],
+        "errors": {
+          "invalidFields": 0,
+          "messages": []
+        },
+        "forms": 1,
+        "images": 0,
+        "accesskeys": 0,
+        "metaRefresh": false,
+        "tables": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": [
+          {
+            "rule": "html-has-lang",
+            "impact": "serious",
+            "help": "<html> element must have a lang attribute",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "sc": [
+              "3.1.1"
+            ],
+            "bestPractice": false,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html class=\" js flexbox flexboxl...\" style=\"\">",
+                "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+              }
+            ]
+          },
+          {
+            "rule": "landmark-one-main",
+            "impact": "moderate",
+            "help": "Document should have one main landmark",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html class=\" js flexbox flexboxl...\" style=\"\">",
+                "summary": "Fix all of the following:\n  Document does not have a main landmark"
+              }
+            ]
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 6,
+            "nodes": [
+              {
+                "target": ".navbar-brand",
+                "html": "<a class=\"navbar-brand\" href=\"/Home/Index\">Bank Holiday Service</a>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".navbar-collapse",
+                "html": "<div class=\"navbar-collapse collapse\">\n                <ul class=\"nav navbar-nav\">\n                    <li><a href=\"/swagger\">API</a></li>\n                </ul>\n            </div>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".jumbotron",
+                "html": "<div class=\"jumbotron\">\n    <h1>Bank Holiday Service</h1>\n</div>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(1) > h2",
+                "html": "<h2>Holiday Data</h2>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(1) > p:nth-child(2)",
+                "html": "<p>\n            Refresh bank holiday data from Gov.Uk using the button below. Refresh replaces all existing\n            holiday data in the repository. No sign-in is required. Data is available as a w",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(2)",
+                "html": "<div class=\"col-md-4\">",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": [
+          {
+            "rule": "aria-allowed-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-allowed-role",
+            "sc": []
+          },
+          {
+            "rule": "aria-conditional-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-deprecated-role",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-hidden-body",
+            "sc": [
+              "1.3.1",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-prohibited-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-required-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-roles",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr-value",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "avoid-inline-spacing",
+            "sc": [
+              "1.4.12"
+            ]
+          },
+          {
+            "rule": "button-name",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "bypass",
+            "sc": [
+              "2.4.1"
+            ]
+          },
+          {
+            "rule": "color-contrast",
+            "sc": [
+              "1.4.3"
+            ]
+          },
+          {
+            "rule": "document-title",
+            "sc": [
+              "2.4.2"
+            ]
+          },
+          {
+            "rule": "empty-heading",
+            "sc": []
+          },
+          {
+            "rule": "heading-order",
+            "sc": []
+          },
+          {
+            "rule": "landmark-contentinfo-is-top-level",
+            "sc": []
+          },
+          {
+            "rule": "landmark-no-duplicate-contentinfo",
+            "sc": []
+          },
+          {
+            "rule": "landmark-unique",
+            "sc": []
+          },
+          {
+            "rule": "link-name",
+            "sc": [
+              "2.4.4",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "list",
+            "sc": [
+              "1.3.1"
+            ]
+          },
+          {
+            "rule": "listitem",
+            "sc": [
+              "1.3.1"
+            ]
+          },
+          {
+            "rule": "meta-viewport-large",
+            "sc": []
+          },
+          {
+            "rule": "meta-viewport",
+            "sc": [
+              "1.4.4"
+            ]
+          },
+          {
+            "rule": "nested-interactive",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "page-has-heading-one",
+            "sc": []
+          },
+          {
+            "rule": "region",
+            "sc": []
+          },
+          {
+            "rule": "target-size",
+            "sc": [
+              "2.5.8"
+            ]
+          },
+          {
+            "rule": "css-orientation-lock",
+            "sc": [
+              "1.3.4"
+            ]
+          }
+        ],
+        "inapplicable": 60
+      },
+      "keyboard": {
+        "stops": 4,
+        "endedBy": "wrapped",
+        "complete": true,
+        "firstStop": {
+          "text": "Bank Holiday Service",
+          "tag": "a",
+          "skipLink": false
+        },
+        "indicators": {
+          "stops": 4,
+          "styled": 4,
+          "pixelOnly": 0,
+          "minRatio": 3.06
+        },
+        "obscured": 0,
+        "sequence": [
+          "Bank Holiday Service",
+          "API",
+          "REFRESH",
+          "DETAILS"
+        ]
+      },
+      "durationMs": 4681
+    },
+    {
+      "id": "home-refresh-status",
+      "name": "Home: refresh clicked, status message shown",
+      "area": "web",
+      "path": "/",
+      "steps": 2,
+      "status": "ok",
+      "notes": [],
+      "findings": [
+        {
+          "check": "generic-link-text",
+          "sc": [
+            "2.4.4"
+          ],
+          "severity": "review",
+          "message": "1 link(s) with generic text; check the purpose is clear from the link and its context",
+          "count": 1,
+          "examples": [
+            {
+              "target": "div.container.body-content:nth-of-type(2) > div.row:nth-of-type(2) > div.col-md-4:nth-of-type(2) > p:nth-of-type(2) > a.btn.btn-primary",
+              "text": "DETAILS"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "contrastMeasurement": {
+          "measured": 0,
+          "resolvedPass": 0,
+          "below": 0,
+          "unresolved": 0
+        },
+        "textSpacing": {
+          "clippedBefore": 0,
+          "newlyClipped": 0
+        },
+        "reflow320": {
+          "overflow": 0,
+          "offenders": 0
+        },
+        "zoom200": {
+          "newlyClipped": 0
+        }
+      },
+      "checksRun": [
+        "page-checks",
+        "keyboard",
+        "text-spacing",
+        "reflow"
+      ],
+      "httpStatus": 200,
+      "url": "http://127.0.0.1:5190/",
+      "title": "Bank Holiday Service",
+      "info": {
+        "title": "Bank Holiday Service",
+        "lang": "",
+        "h1": [
+          "Bank Holiday Service"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Bank Holiday Service"
+          },
+          {
+            "level": 2,
+            "text": "Holiday Data"
+          },
+          {
+            "level": 2,
+            "text": "API"
+          }
+        ],
+        "landmarks": {
+          "main": 0,
+          "navigation": 0,
+          "banner": 0,
+          "contentinfo": 1,
+          "search": 0
+        },
+        "navigation": [],
+        "navLinks": [],
+        "liveRegions": [
+          {
+            "role": "status",
+            "live": "polite",
+            "visible": true,
+            "text": "Bank holiday data refreshed successfully.",
+            "target": "#refresh-status"
+          }
+        ],
+        "errors": {
+          "invalidFields": 0,
+          "messages": []
+        },
+        "forms": 1,
+        "images": 0,
+        "accesskeys": 0,
+        "metaRefresh": false,
+        "tables": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": [
+          {
+            "rule": "html-has-lang",
+            "impact": "serious",
+            "help": "<html> element must have a lang attribute",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "sc": [
+              "3.1.1"
+            ],
+            "bestPractice": false,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html class=\" js flexbox flexboxl...\" style=\"\">",
+                "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+              }
+            ]
+          },
+          {
+            "rule": "landmark-one-main",
+            "impact": "moderate",
+            "help": "Document should have one main landmark",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html class=\" js flexbox flexboxl...\" style=\"\">",
+                "summary": "Fix all of the following:\n  Document does not have a main landmark"
+              }
+            ]
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 6,
+            "nodes": [
+              {
+                "target": ".navbar-brand",
+                "html": "<a class=\"navbar-brand\" href=\"/Home/Index\">Bank Holiday Service</a>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".navbar-collapse",
+                "html": "<div class=\"navbar-collapse collapse\">\n                <ul class=\"nav navbar-nav\">\n                    <li><a href=\"/swagger\">API</a></li>\n                </ul>\n            </div>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".jumbotron",
+                "html": "<div class=\"jumbotron\">\n    <h1>Bank Holiday Service</h1>\n</div>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(1) > h2",
+                "html": "<h2>Holiday Data</h2>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(1) > p:nth-child(2)",
+                "html": "<p>\n            Refresh bank holiday data from Gov.Uk using the button below. Refresh replaces all existing\n            holiday data in the repository. No sign-in is required. Data is available as a w",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "target": ".col-md-4:nth-child(2)",
+                "html": "<div class=\"col-md-4\">",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "passes": [
+          {
+            "rule": "aria-allowed-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-allowed-role",
+            "sc": []
+          },
+          {
+            "rule": "aria-conditional-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-deprecated-role",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-hidden-body",
+            "sc": [
+              "1.3.1",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-prohibited-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-required-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-roles",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr-value",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "avoid-inline-spacing",
+            "sc": [
+              "1.4.12"
+            ]
+          },
+          {
+            "rule": "button-name",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "bypass",
+            "sc": [
+              "2.4.1"
+            ]
+          },
+          {
+            "rule": "color-contrast",
+            "sc": [
+              "1.4.3"
+            ]
+          },
+          {
+            "rule": "document-title",
+            "sc": [
+              "2.4.2"
+            ]
+          },
+          {
+            "rule": "empty-heading",
+            "sc": []
+          },
+          {
+            "rule": "heading-order",
+            "sc": []
+          },
+          {
+            "rule": "landmark-contentinfo-is-top-level",
+            "sc": []
+          },
+          {
+            "rule": "landmark-no-duplicate-contentinfo",
+            "sc": []
+          },
+          {
+            "rule": "landmark-unique",
+            "sc": []
+          },
+          {
+            "rule": "link-name",
+            "sc": [
+              "2.4.4",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "list",
+            "sc": [
+              "1.3.1"
+            ]
+          },
+          {
+            "rule": "listitem",
+            "sc": [
+              "1.3.1"
+            ]
+          },
+          {
+            "rule": "meta-viewport-large",
+            "sc": []
+          },
+          {
+            "rule": "meta-viewport",
+            "sc": [
+              "1.4.4"
+            ]
+          },
+          {
+            "rule": "nested-interactive",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "page-has-heading-one",
+            "sc": []
+          },
+          {
+            "rule": "region",
+            "sc": []
+          },
+          {
+            "rule": "target-size",
+            "sc": [
+              "2.5.8"
+            ]
+          },
+          {
+            "rule": "css-orientation-lock",
+            "sc": [
+              "1.3.4"
+            ]
+          }
+        ],
+        "inapplicable": 60
+      },
+      "keyboard": {
+        "stops": 4,
+        "endedBy": "wrapped",
+        "complete": true,
+        "firstStop": {
+          "text": "DETAILS",
+          "tag": "a",
+          "skipLink": false
+        },
+        "indicators": {
+          "stops": 4,
+          "styled": 4,
+          "pixelOnly": 0,
+          "minRatio": 3.06
+        },
+        "obscured": 0,
+        "sequence": [
+          "DETAILS",
+          "Bank Holiday Service",
+          "API",
+          "REFRESH"
+        ]
+      },
+      "durationMs": 9325
+    },
+    {
+      "id": "error-page",
+      "name": "Error page (/Home/Error)",
+      "area": "web",
+      "path": "/Home/Error",
+      "steps": 0,
+      "status": "ok",
+      "notes": [],
+      "findings": [],
+      "evidence": {
+        "contrastMeasurement": {
+          "measured": 0,
+          "resolvedPass": 0,
+          "below": 0,
+          "unresolved": 0
+        },
+        "textSpacing": {
+          "clippedBefore": 0,
+          "newlyClipped": 0
+        },
+        "reflow320": {
+          "overflow": 0,
+          "offenders": 0
+        },
+        "zoom200": {
+          "newlyClipped": 0
+        }
+      },
+      "checksRun": [
+        "page-checks",
+        "keyboard",
+        "text-spacing",
+        "reflow"
+      ],
+      "httpStatus": 200,
+      "url": "http://127.0.0.1:5190/Home/Error",
+      "title": "Error",
+      "info": {
+        "title": "Error",
+        "lang": "",
+        "h1": [
+          "Error."
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Error."
+          },
+          {
+            "level": 2,
+            "text": "An error occurred while processing your request."
+          }
+        ],
+        "landmarks": {
+          "main": 0,
+          "navigation": 0,
+          "banner": 0,
+          "contentinfo": 0,
+          "search": 0
+        },
+        "navigation": [],
+        "navLinks": [],
+        "liveRegions": [],
+        "errors": {
+          "invalidFields": 0,
+          "messages": []
+        },
+        "forms": 0,
+        "images": 0,
+        "accesskeys": 0,
+        "metaRefresh": false,
+        "tables": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": [
+          {
+            "rule": "html-has-lang",
+            "impact": "serious",
+            "help": "<html> element must have a lang attribute",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "sc": [
+              "3.1.1"
+            ],
+            "bestPractice": false,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html>",
+                "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+              }
+            ]
+          },
+          {
+            "rule": "landmark-one-main",
+            "impact": "moderate",
+            "help": "Document should have one main landmark",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html>",
+                "summary": "Fix all of the following:\n  Document does not have a main landmark"
+              }
+            ]
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "hgroup",
+                "html": "<hgroup>\n        <h1>Error.</h1>\n        <h2>An error occurred while processing your request.</h2>\n    </hgroup>",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "rule": "css-orientation-lock",
+            "impact": "serious",
+            "help": "CSS Media queries must not lock display orientation",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/css-orientation-lock?application=axeAPI",
+            "sc": [
+              "1.3.4"
+            ],
+            "bestPractice": false,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "html",
+                "html": "<html>",
+                "summary": "Fix all of the following:\n  CSS Orientation lock cannot be determined"
+              }
+            ],
+            "experimental": true
+          }
+        ],
+        "passes": [
+          {
+            "rule": "aria-hidden-body",
+            "sc": [
+              "1.3.1",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "color-contrast",
+            "sc": [
+              "1.4.3"
+            ]
+          },
+          {
+            "rule": "document-title",
+            "sc": [
+              "2.4.2"
+            ]
+          },
+          {
+            "rule": "empty-heading",
+            "sc": []
+          },
+          {
+            "rule": "heading-order",
+            "sc": []
+          },
+          {
+            "rule": "meta-viewport-large",
+            "sc": []
+          },
+          {
+            "rule": "meta-viewport",
+            "sc": [
+              "1.4.4"
+            ]
+          },
+          {
+            "rule": "page-has-heading-one",
+            "sc": []
+          },
+          {
+            "rule": "region",
+            "sc": []
+          }
+        ],
+        "inapplicable": 80
+      },
+      "keyboard": {
+        "stops": 0,
+        "endedBy": "end",
+        "complete": true,
+        "firstStop": null,
+        "indicators": {
+          "stops": 0,
+          "styled": 0,
+          "pixelOnly": 0,
+          "minRatio": null
+        },
+        "obscured": 0,
+        "sequence": []
+      },
+      "durationMs": 3277
+    },
+    {
+      "id": "swagger-ui",
+      "name": "API documentation (Swagger UI)",
+      "area": "swagger",
+      "path": "/swagger/index.html",
+      "steps": 1,
+      "status": "ok",
+      "notes": [],
+      "findings": [
+        {
+          "check": "focus-visible",
+          "sc": [
+            "2.4.7"
+          ],
+          "severity": "fail",
+          "message": "3 focus stop(s) show no visible change when focused",
+          "count": 3,
+          "examples": [
+            {
+              "target": "#select",
+              "text": "Select a definitionBank Holiday Service v1"
+            },
+            {
+              "target": "#operations-DEFRA\\\\\\.BankHolidays-get_Help > div.opblock-summary.opblock-summary-get > div.view-line-link.copy-to-clipboard > button",
+              "text": "Copy path to clipboard"
+            },
+            {
+              "target": "#operations-Values-get_api_values > div.opblock-summary.opblock-summary-get > div.view-line-link.copy-to-clipboard > button",
+              "text": "Copy path to clipboard"
+            }
+          ]
+        },
+        {
+          "check": "focus-contrast",
+          "sc": [
+            "1.4.11"
+          ],
+          "severity": "fail",
+          "message": "1 focus stop(s): the focus indicator has less than 3:1 contrast (outline #101010 on #1b1b1b = 1.1:1)",
+          "count": 1,
+          "examples": [
+            {
+              "target": "header.topbar > div.wrapper > div.topbar-wrapper > div.dark-mode-toggle > button",
+              "text": "Switch to dark mode",
+              "measured": "outline #101010 on #1b1b1b = 1.1:1"
+            }
+          ]
+        },
+        {
+          "check": "reflow",
+          "sc": [
+            "1.4.10"
+          ],
+          "severity": "fail",
+          "count": 1,
+          "examples": [
+            {
+              "target": "#operations-tag-DEFRA\\\\\\.BankHolidays > button.expand-operation",
+              "text": "",
+              "width": 32,
+              "inTable": false
+            }
+          ],
+          "message": "The page scrolls 10px sideways at 320 CSS px (400% zoom)"
+        }
+      ],
+      "evidence": {
+        "contrastMeasurement": {
+          "measured": 1,
+          "resolvedPass": 1,
+          "below": 0,
+          "unresolved": 0
+        },
+        "textSpacing": {
+          "clippedBefore": 0,
+          "newlyClipped": 0
+        },
+        "reflow320": {
+          "overflow": 10,
+          "offenders": 1
+        },
+        "zoom200": {
+          "newlyClipped": 0
+        }
+      },
+      "checksRun": [
+        "contrast-measurement",
+        "page-checks",
+        "keyboard",
+        "text-spacing",
+        "reflow"
+      ],
+      "httpStatus": 200,
+      "url": "http://127.0.0.1:5190/swagger/index.html",
+      "title": "Swagger UI",
+      "info": {
+        "title": "Swagger UI",
+        "lang": "en",
+        "h1": [
+          "Bank Holiday Service v1 OAS 3.0"
+        ],
+        "headings": [
+          {
+            "level": 1,
+            "text": "Bank Holiday Service v1 OAS 3.0"
+          },
+          {
+            "level": 3,
+            "text": "DEFRA.BankHolidays"
+          },
+          {
+            "level": 3,
+            "text": "Values"
+          }
+        ],
+        "landmarks": {
+          "main": 1,
+          "navigation": 0,
+          "banner": 1,
+          "contentinfo": 0,
+          "search": 0
+        },
+        "navigation": [
+          "Switch to dark mode"
+        ],
+        "navLinks": [],
+        "liveRegions": [],
+        "errors": {
+          "invalidFields": 0,
+          "messages": []
+        },
+        "forms": 1,
+        "images": 0,
+        "accesskeys": 0,
+        "metaRefresh": false,
+        "tables": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": [
+          {
+            "rule": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "sc": [
+              "1.4.3"
+            ],
+            "bestPractice": false,
+            "count": 5,
+            "nodes": [
+              {
+                "target": "small:nth-child(1) > pre",
+                "html": "<pre class=\"version\"> v1 </pre>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.75 (foreground color: #ffffff, background color: #7d8492, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": ".version-stamp > pre",
+                "html": "<pre class=\"version\">OAS 3.0</pre>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.2 (foreground color: #ffffff, background color: #89bf04, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": ".url",
+                "html": "<span class=\"url\"> http://127.0.0.1:5190/swagger/v1/swagger.json</span>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #4990e2, background color: #fafafa, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": "#operations-DEFRA\\\\\\.BankHolidays-get_Help > .opblock-summary.opblock-summary-get > .opblock-summary-control > .opblock-summary-method",
+                "html": "<span class=\"opblock-summary-method\">GET</span>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.31 (foreground color: #ffffff, background color: #61affe, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": "#operations-Values-get_api_values > .opblock-summary.opblock-summary-get > .opblock-summary-control > .opblock-summary-method",
+                "html": "<span class=\"opblock-summary-method\">GET</span>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.31 (foreground color: #ffffff, background color: #61affe, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "rule": "heading-order",
+            "impact": "moderate",
+            "help": "Heading levels should only increase by one",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 1,
+            "nodes": [
+              {
+                "target": "#operations-tag-DEFRA\\\\\\.BankHolidays",
+                "html": "<h3 class=\"opblock-tag no-desc\" id=\"operations-tag-DEFRA\\.BankHolidays\" data-tag=\"DEFRA.BankHolidays\" data-is-open=\"true\">",
+                "summary": "Fix any of the following:\n  Heading order invalid"
+              }
+            ]
+          },
+          {
+            "rule": "region",
+            "impact": "moderate",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+            "sc": [],
+            "bestPractice": true,
+            "count": 1,
+            "nodes": [
+              {
+                "target": ".information-container",
+                "html": "<div class=\"information-container wrapper\">",
+                "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "rule": "aria-prohibited-attr",
+            "impact": "serious",
+            "help": "Elements must only use permitted ARIA attributes",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+            "sc": [
+              "4.1.2"
+            ],
+            "bestPractice": false,
+            "count": 2,
+            "nodes": [
+              {
+                "target": "#operations-DEFRA\\\\\\.BankHolidays-get_Help > .opblock-summary.opblock-summary-get > .view-line-link.copy-to-clipboard[title=\"Copy path to clipboard\"]",
+                "html": "<div class=\"view-line-link copy-to-clipboard\" title=\"Copy path to clipboard\" aria-label=\"Copy path to clipboard\"><button aria-label=\"Copy path to clipboard\" title=\"Copy path to clipboard\" type=\"button",
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": "#operations-Values-get_api_values > .opblock-summary.opblock-summary-get > .view-line-link.copy-to-clipboard[title=\"Copy path to clipboard\"]",
+                "html": "<div class=\"view-line-link copy-to-clipboard\" title=\"Copy path to clipboard\" aria-label=\"Copy path to clipboard\"><button aria-label=\"Copy path to clipboard\" title=\"Copy path to clipboard\" type=\"button",
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          }
+        ],
+        "passes": [
+          {
+            "rule": "aria-allowed-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-allowed-role",
+            "sc": []
+          },
+          {
+            "rule": "aria-conditional-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-deprecated-role",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-hidden-body",
+            "sc": [
+              "1.3.1",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-hidden-focus",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-prohibited-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-required-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-roles",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr-value",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "aria-valid-attr",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "avoid-inline-spacing",
+            "sc": [
+              "1.4.12"
+            ]
+          },
+          {
+            "rule": "button-name",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "bypass",
+            "sc": [
+              "2.4.1"
+            ]
+          },
+          {
+            "rule": "color-contrast",
+            "sc": [
+              "1.4.3"
+            ]
+          },
+          {
+            "rule": "document-title",
+            "sc": [
+              "2.4.2"
+            ]
+          },
+          {
+            "rule": "duplicate-id-aria",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "empty-heading",
+            "sc": []
+          },
+          {
+            "rule": "form-field-multiple-labels",
+            "sc": [
+              "3.3.2"
+            ]
+          },
+          {
+            "rule": "heading-order",
+            "sc": []
+          },
+          {
+            "rule": "html-has-lang",
+            "sc": [
+              "3.1.1"
+            ]
+          },
+          {
+            "rule": "html-lang-valid",
+            "sc": [
+              "3.1.1"
+            ]
+          },
+          {
+            "rule": "label-title-only",
+            "sc": []
+          },
+          {
+            "rule": "landmark-banner-is-top-level",
+            "sc": []
+          },
+          {
+            "rule": "landmark-main-is-top-level",
+            "sc": []
+          },
+          {
+            "rule": "landmark-no-duplicate-banner",
+            "sc": []
+          },
+          {
+            "rule": "landmark-no-duplicate-main",
+            "sc": []
+          },
+          {
+            "rule": "landmark-one-main",
+            "sc": []
+          },
+          {
+            "rule": "landmark-unique",
+            "sc": []
+          },
+          {
+            "rule": "link-name",
+            "sc": [
+              "2.4.4",
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "nested-interactive",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "page-has-heading-one",
+            "sc": []
+          },
+          {
+            "rule": "region",
+            "sc": []
+          },
+          {
+            "rule": "select-name",
+            "sc": [
+              "4.1.2"
+            ]
+          },
+          {
+            "rule": "tabindex",
+            "sc": []
+          },
+          {
+            "rule": "target-size",
+            "sc": [
+              "2.5.8"
+            ]
+          },
+          {
+            "rule": "css-orientation-lock",
+            "sc": [
+              "1.3.4"
+            ]
+          }
+        ],
+        "inapplicable": 55
+      },
+      "keyboard": {
+        "stops": 10,
+        "endedBy": "wrapped",
+        "complete": true,
+        "firstStop": {
+          "text": "Skip to operations",
+          "tag": "a",
+          "skipLink": true
+        },
+        "indicators": {
+          "stops": 8,
+          "styled": 7,
+          "pixelOnly": 0,
+          "minRatio": 1.1
+        },
+        "obscured": 0,
+        "sequence": [
+          "Skip to operations",
+          "Select a definitionBank Holiday Service v1",
+          "Switch to dark mode",
+          "http://127.0.0.1:5190/swagger/v1/swagger.json",
+          "Collapse operation",
+          "GET /Help",
+          "Copy path to clipboard",
+          "Collapse operation",
+          "GET /api/values",
+          "Copy path to clipboard"
+        ]
+      },
+      "durationMs": 4722
+    }
+  ],
+  "crossPageChecked": true,
+  "crossPage": [
+    {
+      "check": "page-title-unique",
+      "sc": [
+        "2.4.2"
+      ],
+      "severity": "review",
+      "message": "2 different pages share the title \"Bank Holiday Service\"",
+      "count": 2,
+      "examples": [
+        {
+          "target": "home",
+          "text": "/"
+        },
+        {
+          "target": "home-alias",
+          "text": "/home/index"
+        }
+      ]
+    }
+  ]
+}

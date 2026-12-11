@@ -1,0 +1,26 @@
+{
+  "product": "DEFRA Bank Holiday Service",
+  "baseUrl": "http://127.0.0.1:5190",
+  "target": "AA",
+  "browser": { "channel": "msedge" },
+  "viewport": { "width": 1280, "height": 900 },
+  "locale": "en-GB",
+  "bypassCSP": true,
+  "checks": { "keyboard": true, "reflow": true, "textSpacing": true, "nonTextContrast": true, "maxTabStops": 300 },
+  "pages": [
+    { "id": "home", "name": "Home: Bank Holiday Service", "path": "/" },
+    { "id": "home-alias", "name": "Home via /Home/Index alias", "path": "/Home/Index" },
+    {
+      "id": "home-refresh-status", "name": "Home: refresh clicked, status message shown", "path": "/",
+      "steps": [
+        { "click": "#refresh-button" },
+        { "waitForFunction": "document.querySelector('#refresh-status').textContent.trim().length > 0 && !document.querySelector('#refresh-status').textContent.includes('Refreshing')", "timeout": 60000 }
+      ]
+    },
+    { "id": "error-page", "name": "Error page (/Home/Error)", "path": "/Home/Error" },
+    {
+      "id": "swagger-ui", "name": "API documentation (Swagger UI)", "path": "/swagger/index.html", "area": "swagger",
+      "steps": [ { "waitFor": ".swagger-ui .opblock" } ]
+    }
+  ]
+}

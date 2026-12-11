@@ -1,0 +1,17 @@
+{
+  "product": "DEFRA Bank Holiday Service",
+  "baseUrl": "http://127.0.0.1:5190",
+  "target": "AA",
+  "browser": { "channel": "msedge" },
+  "viewport": { "width": 320, "height": 700 },
+  "locale": "en-GB",
+  "bypassCSP": true,
+  "checks": { "keyboard": true, "reflow": true, "textSpacing": true, "nonTextContrast": true, "maxTabStops": 300 },
+  "pages": [
+    { "id": "home-mobile", "name": "Home at 320 px: menu button visible", "path": "/" },
+    {
+      "id": "home-mobile-menu-open", "name": "Home at 320 px: menu opened", "path": "/",
+      "steps": [ { "click": ".navbar-toggle" }, { "waitFor": ".navbar-collapse.in" } ]
+    }
+  ]
+}

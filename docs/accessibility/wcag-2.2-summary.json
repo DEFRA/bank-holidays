@@ -1,0 +1,124 @@
+{
+  "product": "DEFRA Bank Holiday Service",
+  "date": "2026-12-10",
+  "target": "AA",
+  "verdict": {
+    "kind": "fail",
+    "text": "Does not conform to WCAG 2.2 Level AA",
+    "detail": "4 success criteria fail in the areas we control."
+  },
+  "totals": {
+    "pass": 31,
+    "fail": 4,
+    "na": 20,
+    "not-tested": 0,
+    "total": 55,
+    "met": 51,
+    "metPct": 93,
+    "bestPct": 93
+  },
+  "byLevel": [
+    {
+      "level": "A",
+      "pass": 16,
+      "fail": 3,
+      "na": 12,
+      "not-tested": 0,
+      "total": 31,
+      "met": 28,
+      "metPct": 90,
+      "bestPct": 90
+    },
+    {
+      "level": "AA",
+      "pass": 15,
+      "fail": 1,
+      "na": 8,
+      "not-tested": 0,
+      "total": 24,
+      "met": 23,
+      "metPct": 96,
+      "bestPct": 96
+    }
+  ],
+  "byPrinciple": [
+    {
+      "id": "1",
+      "name": "Perceivable",
+      "pass": 11,
+      "fail": 1,
+      "na": 8,
+      "notTested": 0,
+      "met": 19,
+      "total": 20
+    },
+    {
+      "id": "2",
+      "name": "Operable",
+      "pass": 13,
+      "fail": 1,
+      "na": 6,
+      "notTested": 0,
+      "met": 19,
+      "total": 20
+    },
+    {
+      "id": "3",
+      "name": "Understandable",
+      "pass": 6,
+      "fail": 1,
+      "na": 6,
+      "notTested": 0,
+      "met": 12,
+      "total": 13
+    },
+    {
+      "id": "4",
+      "name": "Robust",
+      "pass": 1,
+      "fail": 1,
+      "na": 0,
+      "notTested": 0,
+      "met": 1,
+      "total": 2
+    }
+  ],
+  "failing": [
+    {
+      "id": "1.4.11",
+      "name": "Non-text Contrast",
+      "level": "AA"
+    },
+    {
+      "id": "2.4.4",
+      "name": "Link Purpose (In Context)",
+      "level": "A"
+    },
+    {
+      "id": "3.1.1",
+      "name": "Language of Page",
+      "level": "A"
+    },
+    {
+      "id": "4.1.2",
+      "name": "Name, Role, Value",
+      "level": "A"
+    }
+  ],
+  "notTested": [],
+  "outside": [
+    {
+      "area": "swagger",
+      "name": "Swagger UI documentation",
+      "pass": 0,
+      "fail": 4,
+      "na": 0,
+      "not-tested": 51,
+      "total": 55,
+      "met": 0,
+      "metPct": 0,
+      "bestPct": 93
+    }
+  ],
+  "statesScanned": 7
+}
